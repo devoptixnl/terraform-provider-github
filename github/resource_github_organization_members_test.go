@@ -13,7 +13,7 @@ func TestOrganizationMemberChanges(t *testing.T) {
 	t.Parallel()
 
 	member := func(login, role string) userMember {
-		return userMember{userIdentity: userIdentity{login: login}, role: role}
+		return userMember{login: login, role: role}
 	}
 
 	tests := []struct {
@@ -123,10 +123,10 @@ func TestCallerAdminLockout(t *testing.T) {
 	t.Parallel()
 
 	admin := func(login string) userMember {
-		return userMember{userIdentity: userIdentity{login: login}, role: "admin"}
+		return userMember{login: login, role: "admin"}
 	}
 	member := func(login string) userMember {
-		return userMember{userIdentity: userIdentity{login: login}, role: "member"}
+		return userMember{login: login, role: "member"}
 	}
 
 	tests := []struct {
