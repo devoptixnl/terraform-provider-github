@@ -116,6 +116,7 @@ func resourceGithubRepository() *schema.Resource {
 						"code_security": {
 							Type:        schema.TypeList,
 							Optional:    true,
+							Computed:    true,
 							MaxItems:    1,
 							Description: "The code security configuration for the repository.",
 							Elem: &schema.Resource{
@@ -570,6 +571,11 @@ func calculateSecurityAndAnalysis(d *schema.ResourceData) *github.SecurityAndAna
 
 	if ok, status := tryGetSecurityAndAnalysisSettingStatus(lookup, "advanced_security"); ok {
 		securityAndAnalysis.AdvancedSecurity = &github.AdvancedSecurity{
+			Status: new(status),
+		}
+	}
+	if ok, status := tryGetSecurityAndAnalysisSettingStatus(lookup, "code_security"); ok {
+		securityAndAnalysis.CodeSecurity = &github.CodeSecurity{
 			Status: new(status),
 		}
 	}
@@ -1204,6 +1210,13 @@ func flattenSecurityAndAnalysis(securityAndAnalysis *github.SecurityAndAnalysis)
 	if advancedSecurity != nil {
 		securityAndAnalysisMap["advanced_security"] = []any{map[string]any{
 			"status": advancedSecurity.GetStatus(),
+		}}
+	}
+
+	codeSecurity := securityAndAnalysis.GetCodeSecurity()
+	if codeSecurity != nil {
+		securityAndAnalysisMap["code_security"] = []any{map[string]any{
+			"status": codeSecurity.GetStatus(),
 		}}
 	}
 
