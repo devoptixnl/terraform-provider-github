@@ -75,7 +75,6 @@ resource "github_team" "test" {
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("parent_team_read_id"), knownvalue.StringExact("")),
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("parent_team_read_slug"), knownvalue.StringExact("")),
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("node_id"), knownvalue.NotNull()),
-						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("etag"), knownvalue.NotNull()),
 					},
 				},
 				{
@@ -92,14 +91,12 @@ resource "github_team" "test" {
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("parent_team_read_id"), knownvalue.StringExact("")),
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("parent_team_read_slug"), knownvalue.StringExact("")),
 						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("node_id"), knownvalue.NotNull()),
-						statecheck.ExpectKnownValue("github_team.test", tfjsonpath.New("etag"), knownvalue.NotNull()),
 					},
 				},
 				{
-					ResourceName:            "github_team.test",
-					ImportState:             true,
-					ImportStateVerify:       true,
-					ImportStateVerifyIgnore: []string{"etag"},
+					ResourceName:      "github_team.test",
+					ImportState:       true,
+					ImportStateVerify: true,
 				},
 			},
 		})
@@ -225,10 +222,9 @@ resource "github_team" "test" {
 					},
 				},
 				{
-					ResourceName:            "github_team.test",
-					ImportState:             true,
-					ImportStateVerify:       true,
-					ImportStateVerifyIgnore: []string{"etag"},
+					ResourceName:      "github_team.test",
+					ImportState:       true,
+					ImportStateVerify: true,
 				},
 			},
 		})
@@ -266,10 +262,9 @@ resource "github_team" "test" {
 					},
 				},
 				{
-					ResourceName:            "github_team.test",
-					ImportState:             true,
-					ImportStateVerify:       true,
-					ImportStateVerifyIgnore: []string{"etag"},
+					ResourceName:      "github_team.test",
+					ImportState:       true,
+					ImportStateVerify: true,
 				},
 			},
 		})
