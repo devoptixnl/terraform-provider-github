@@ -116,6 +116,7 @@ func resourceGithubRepository() *schema.Resource {
 						"code_security": {
 							Type:        schema.TypeList,
 							Optional:    true,
+							Computed:    true,
 							MaxItems:    1,
 							Description: "The code security configuration for the repository.",
 							Elem: &schema.Resource{
