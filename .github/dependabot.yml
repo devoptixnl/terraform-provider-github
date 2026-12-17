@@ -2,6 +2,7 @@ version: 2
 
 updates:
   - package-ecosystem: github-actions
+    labels: ["dependencies"]
     directories:
       - /
     groups:
@@ -23,6 +24,7 @@ updates:
       interval: weekly
 
   - package-ecosystem: gomod
+    labels: ["dependencies"]
     directories:
       - /
       - /tools
