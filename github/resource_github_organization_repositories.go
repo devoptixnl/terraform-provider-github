@@ -161,7 +161,7 @@ type organizationRepository struct {
 func getOrganizationRepositories(ctx context.Context, meta *Owner) (map[string]organizationRepository, error) {
 	repos := make(map[string]organizationRepository)
 
-	opts := &github.RepositoryListByOrgOptions{Type: "all", ListOptions: github.ListOptions{PerPage: meta.maxPerPage}}
+	opts := &github.RepositoryListByOrgOptions{Type: "all", PerPage: meta.maxPerPage}
 	for repo, err := range meta.v3client.Repositories.ListByOrgIter(ctx, meta.name, opts) {
 		if err != nil {
 			return nil, fmt.Errorf("could not list organization repositories: %w", err)

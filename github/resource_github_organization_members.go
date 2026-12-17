@@ -161,7 +161,7 @@ func getOrganizationMembers(ctx context.Context, meta *Owner) (userMembers, erro
 	seen := make(map[string]struct{})
 
 	for _, role := range []string{"admin", "member"} {
-		opts := &github.ListMembersOptions{Role: role, ListOptions: github.ListOptions{PerPage: meta.maxPerPage}}
+		opts := &github.ListMembersOptions{Role: role, PerPage: meta.maxPerPage}
 		for user, err := range client.Organizations.ListMembersIter(ctx, meta.name, opts) {
 			if err != nil {
 				return nil, fmt.Errorf("could not list organization members with role %q: %w", role, err)
@@ -172,7 +172,7 @@ func getOrganizationMembers(ctx context.Context, meta *Owner) (userMembers, erro
 				continue
 			}
 			seen[login] = struct{}{}
-			members = append(members, userMember{userIdentity: userIdentity{login: login}, role: role})
+			members = append(members, userMember{login: login, role: role})
 		}
 	}
 
@@ -196,7 +196,7 @@ func getOrganizationMembers(ctx context.Context, meta *Owner) (userMembers, erro
 			continue
 		}
 		seen[login] = struct{}{}
-		members = append(members, userMember{userIdentity: userIdentity{login: login}, role: role})
+		members = append(members, userMember{login: login, role: role})
 	}
 
 	tflog.Debug(ctx, "Got organization members.", map[string]any{"org": meta.name, "members": members.flatten()})
@@ -233,7 +233,7 @@ func organizationMemberChanges(current, want userMembers) (userMembers, []string
 		wantLogins[login] = struct{}{}
 
 		if role, ok := currentRoles[login]; !ok || role != member.role {
-			upserts = append(upserts, userMember{userIdentity: userIdentity{login: login}, role: member.role})
+			upserts = append(upserts, userMember{login: login, role: member.role})
 		}
 	}
 
