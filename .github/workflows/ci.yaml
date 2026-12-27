@@ -101,6 +101,9 @@ jobs:
       - lint-new
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      issues: read
+      pull-requests: read
     defaults:
       run:
         shell: bash
@@ -115,3 +118,6 @@ jobs:
               exit 1
             fi
           done
+      - name: The pull request links an open ticket
+        if: always()
+        uses: devoptixnl/.github/ticket@main
